@@ -35,7 +35,7 @@
 
   <div class="page-head">
     <h1>Duelio — Privacy Policy</h1>
-    <p class="dates"><b>Effective date:</b> 2 August 2026 &nbsp;·&nbsp; <b>Last updated:</b> 22 September 2026</p>
+    <p class="dates"><b>Effective date:</b> 2 August 2026 &nbsp;·&nbsp; <b>Last updated:</b> 29 November 2026</p>
   </div>
 
 <h2 id="the-short-version">The short version</h2>
@@ -70,10 +70,10 @@ ID, serial number, or advertising identifier, and we do not store the DeviceChec
 ownership is also protected by a P-256 credential: its private key stays in the shared device Keychain and
 syncs through iCloud Keychain when enabled, while our server
 stores only the public verifier and last-used time.</li>
-<li><strong>Message games and Pass &amp; Play do not send their game state or content to us.</strong> An asynchronous
-game sent as an iMessage stays in that conversation, and Pass &amp; Play stays on the device in front
-of you. Their bounded selection/start/completion/abandonment analytics described in Section 5 can
-still be sent without the game state, message content, score, or opponents.</li>
+<li><strong>Ascension uses an online answer bank even in Pass &amp; Play.</strong> Optional AI checking sends
+unfamiliar answers to OpenAI only after permission. Accepted answers and estimated rarity are
+saved in a shared bank. Other local match state stays on the device; bounded lifecycle analytics
+are described in Section 5.</li>
 <li><strong>Standalone online play does use our server — including turn-based games.</strong> Find Game, Host
 Online, and Join with Code relay the room and current game state through Duelio's server.</li>
 <li><strong>Sharing a Pool Table Builder design is an optional server upload.</strong> Anyone with its 10-digit
@@ -122,8 +122,9 @@ messages you send and stay in your iMessage conversation, protected by Apple's s
 not receive or store those message-game turns. When a message game finishes, the fixed analytics
 system described in Section 5 can send bounded selection, setup, start, completion, abandonment,
 and message-send outcomes without sending that game or conversation content.</li>
-<li><strong>Pass &amp; Play is local.</strong> Both or all players use the same device. Gameplay stays on that device
-and does not use a Duelio server.</li>
+<li><strong>Pass &amp; Play keeps the match on one device.</strong> Ascension sends the question identifier and
+typed answer to the online answer bank. Optional AI checking is described in Section 5.
+Other local match state stays on the device.</li>
 <li><strong>Standalone online turn relay uses a Duelio server.</strong> If you choose Find Game, Host Online, or
 Join with Code in the standalone app, the room and its current game state go through our server.
 This includes games that would stay entirely in iMessage if you chose the message-based way to
@@ -135,7 +136,7 @@ from the standalone app.</li>
 <p>Separately, Duelio Friends uses our server for the social information described in Section 5 so
 friends can see requests, presence, chats, challenges, and game cards across launches.</p>
 <p>Section 4 describes both kinds of server-backed online play. Choosing the standalone app does not
-by itself mean gameplay is local; only Pass &amp; Play is local there. Separately, asking for a Pool
+by itself mean gameplay is local; Pass &amp; Play has Ascension’s online answer-checking exception. Separately, asking for a Pool
 Table Builder share code uploads that design as described in Section 5.</p>
 <p>Separately, Duelio uses a temporary DeviceCheck validation when it needs to issue or renew a signed
 online session and when it tries to grant the five starter hints described in Section 5. Those
@@ -264,6 +265,22 @@ random account key on your device/iCloud is retained because App Store transacti
 records are bound to it; the server retains that key only in purchase/gift records after social
 deletion, subject to the retention explanation in Section 8. Re-entering Social can use the same
 opaque key with a newly created public profile/code.</p>
+<h3 id="ascension-ai-checking">Ascension answer bank and optional AI checking</h3>
+<p>Ascension sends the question identifier and typed answer to Duelio’s online answer bank, including
+in Pass &amp; Play. Existing catalog matches are checked first.</p>
+<p>If you explicitly enable AI answer checking, an unfamiliar answer can be sent with the question
+and existing game reference examples to <strong>OpenAI</strong>. OpenAI judges whether it fits and estimates
+its familiarity relative to the bank. Your player name, profile, account identifiers, and device
+identifiers are not sent to OpenAI. Do not enter personal or contact information as an answer.
+AI judgments can be wrong and can be corrected.</p>
+<p>Accepted answers, normalized spellings, estimated scores, and judgment provenance are saved in a
+shared bank for future players, separate from profiles, until corrected or removed. Rejected or
+uncertain judgments may be cached temporarily. Turning AI checking off or updating the catalog
+does not erase shared answers. Contact <a href="mailto:contact@metkapps.com">contact@metkapps.com</a>
+with the question and answer to request correction or removal.</p>
+<p>You can turn AI checking off in Ascension’s game options. The existing bank remains available.
+OpenAI requests use response storage disabled; OpenAI’s separate API safety and retention policies
+still apply. This feature does not use AI requests for advertising or cross-app tracking.</p>
 <h3 id="player-hosted-tournaments">Player-hosted tournaments</h3>
 <p>Creating or joining a player-hosted tournament uses the hidden social ID authenticated by your
 device. For a tournament you create, the server stores that host ID and the public Duelio name/profile
@@ -533,6 +550,10 @@ the Landmark game, syncs the device record and private session credential throug
 any purchase you make, validates temporary DeviceCheck tokens used for session authentication,
 and stores the DeviceCheck claimed bit used for the five starter hints. Purchases go through the
 App Store, so <strong>we never see your payment details</strong>.</li>
+<li><strong>OpenAI, only with your permission for Ascension AI checking</strong> — receives the question,
+unfamiliar typed answer, and existing game reference examples from our server as described in
+Section 5. The AI request excludes your player name, profile, account identifiers, and device
+identifiers. OpenAI applies its separate API data-handling and retention policies.</li>
 <li><strong>Creator, event, and tournament links, only if you choose to open one</strong> — creator profiles can
 contain optional HTTPS community or social links, and official event/tournament cards can contain
 an HTTPS rules link. Duelio never contacts those destinations automatically. If you tap one,
@@ -556,7 +577,8 @@ incorporates the European Commission's <strong>Standard Contractual Clauses</str
 <li><strong>Live ready-room chat is not stored after the room expires.</strong> It is relayed with the live room.
 <strong>Duelio Friends direct and group chats are stored</strong> so participants can read them later. They
 remain until the sender deletes all Duelio social data or we remove them for safety or operations.</li>
-<li><strong>Asynchronous iMessage games and Pass &amp; Play have no Duelio-server game state to retain.</strong> Apple
+<li><strong>Other local Pass &amp; Play match state stays on the device.</strong> Ascension’s shared answer-bank
+retention is described below. Apple
 controls retention of the messages in your conversation, and local Pass &amp; Play remains on the
 device.</li>
 <li><strong>A match that never started is deleted immediately.</strong> When the last player leaves a room that
@@ -576,6 +598,10 @@ been untouched for more than three.</li>
 its 10-digit code until we manually delete it. You can request deletion by emailing us the code.</li>
 <li><strong>Player reports are deleted automatically after 90 days.</strong> They are retained only long enough
 for moderation review and follow-up.</li>
+<li><strong>Ascension’s shared answer bank retains accepted answers and AI judgment provenance until
+corrected or removed.</strong> Entries are separate from player profiles and survive catalog updates.
+Contact us with the question and answer to request correction or removal. Rejected or uncertain
+judgments may be cached temporarily. OpenAI’s separate API safety and retention policies apply.</li>
 <li><strong>Starter-hint retry receipts are deleted automatically after 30 days.</strong> The temporary
 DeviceCheck token itself is never stored by us. Apple retains the claimed bit under its privacy
 policy so reinstalling cannot reset the offer.</li>
@@ -632,9 +658,9 @@ retained under its separate 90-day safety rule. Device/iCloud game statistics an
 records are not deleted and are handled under Section 8. The public session-key verifier remains
 attached to the preserved opaque account key so another person cannot reclaim that identifier and
 reach purchases or gifts.</li>
-<li><strong>Not use online multiplayer.</strong> Asynchronous games sent through iMessage and local Pass &amp; Play do
-not send match state or content to our server; their bounded lifecycle analytics described in
-Section 5 can still be sent, and voluntary feedback is a separate Settings action.</li>
+<li><strong>Turn off Ascension AI checking.</strong> This stops new OpenAI requests while keeping the online
+answer bank available. Other local Pass &amp; Play match state stays on the device. Bounded lifecycle
+analytics are described in Section 5, and voluntary feedback is a separate Settings action.</li>
 <li><strong>Wait.</strong> Online match data is not kept indefinitely — see Section 8.</li>
 </ul>
 <hr>
@@ -654,7 +680,8 @@ player-hosted tournament authorship/details/configuration/schedule/visibility, m
 standings, match/result records and optional invitation image, player/hosted-tournament-report
 details, the pseudonymous first-party product-interaction, gameplay, and bounded operational-
 diagnostic events described in Section 5, and any feedback note you voluntarily submit (Section 5).</li>
-<li><strong>Categories of third parties we share it with:</strong> our hosting provider, Apple, and the other
+<li><strong>Categories of third parties we share it with:</strong> our hosting provider, Apple, OpenAI when you
+enable Ascension AI checking, and the other
 players in your match. A creator or website receives a normal browser connection only if you
 choose to tap a creator, event, or tournament link; a person or app you choose in the system
 share sheet receives only the invitation content you direct there. Duelio does not automatically
