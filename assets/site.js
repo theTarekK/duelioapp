@@ -26,12 +26,12 @@
 
   /* ---------------- the real Duelio catalog ---------------- */
   // cat tint keys map to --cat-* CSS vars. live = server-backed realtime game.
-  // pass = Pass & Play offered (Strategy + Sports only). modes[] = forced
+  // pass = Pass & Play offered. modes[] = forced
   // mode-select step (Pool/Darts) with per-mode preview clips.
-  // Matches DuelioMessageCatalog.categories (October 20, 2026). Only Insider and 2 Truths & 1 Lie are iMessage-only.
+  // Matches the Duelio 1.7 catalog. Word Tiles remains indexed under Think It Through.
   const SECTIONS = [
     {
-      title: "Sports", tint: "sports",
+      title: "Sports, Racing & Cards", tint: "sports",
       games: [
         { n: "Pool", k: "8ballreboot", players: "2–8", pass: true,
           modes: [
@@ -59,54 +59,51 @@
           config: null },
         { n: "Curling", k: "curling", players: "2", pass: true, config: jumpIn },
         { n: "The Hook", k: "thehook", players: "2", pass: true, config: jumpIn },
-        { n: "Archery", k: "archery", players: "2", pass: true, isNew: true, config: { blurb: "Draw your bow, read the wind, and chase the bullseye. Three arrows per round, three rounds, most points wins." } },
+        { n: "Archery", k: "archery", players: "2", pass: true, config: { blurb: "Draw your bow, read the wind, and chase the bullseye. Three arrows per round, three rounds, most points wins." } },
         { n: "Road Rush", k: "roadracer", players: "2–8", live: true, pass: true, config: jumpIn },
         { n: "Drift", k: "toprace", players: "2–4", pass: true, config: jumpIn },
+        { n: "Poker", k: "poker", live: true, players: "2–7", config: jumpIn },
+        { n: "Blackjack", k: "blackjack", live: true, players: "2–7", config: jumpIn },
       ],
       builders: [],
     },
     {
-      title: "Multiplayer", tint: "multi",
+      title: "Test Your Knowledge", tint: "multi",
       games: [
-        { n: "SketchBot", k: "quickdraw", players: "2–8", isNew: true, config: { blurb: "Choose a 30, 60, or 90-second drawing race. Draw prompted objects at the studio desk while the built-in AI recognizes them on your device." } },
-        { n: "Spelling Bee", k: "spellingbee", live: true, players: "2–8", config: [LANGS] },
+        { n: "SketchBot", k: "quickdraw", players: "2–8", config: { blurb: "Choose a 30, 60, or 90-second drawing race. Draw prompted objects at the studio desk while the built-in AI recognizes them on your device." } },
+        { n: "IQ Test", k: "iqtest", players: "2–8", pass: true, isNew: true, tileVideo: "MessageTilePreview-brain-games", config: { blurb: "Take on memory, logic and perception challenges, then compare scores on the same set of puzzles." } },
+        { n: "Ascension", k: "ascension", players: "2–8", pass: true, isNew: true, config: { blurb: "Answer five trivia prompts. The rarer your valid answers, the higher your rocket flies." } },
         { n: "Landmark", k: "maps", live: true, players: "2–8", config: [{ label: "Difficulty", type: "seg", options: ["Easy", "Normal", "Hard"] }] },
-        { n: "Word Bomb", k: "bombparty", live: true, players: "2–8", config: [{ label: "Timer", type: "seg", options: ["Fast", "Normal", "Relaxed"] }, LANGS] },
         { n: "Trivia Rush", k: "trivia", live: true, players: "2–8", config: [
           { label: "Players", type: "seg", options: ["2", "3", "4", "5", "6", "7", "8", "9"] },
           { label: "Seconds / Question", type: "seg", def: 2, options: ["10s", "15s", "20s"] },
           { label: "Hard Mode", type: "toggle", tt: "Hard Mode", td: "5 categories, 15s timer, no second chance." },
           { label: "Second Chance", type: "toggle", tt: "2nd chance", td: "A shot at redemption on a miss.", on: true },
         ]},
-        { n: "Poker", k: "poker", live: true, players: "2–7", config: jumpIn },
-        { n: "Blackjack", k: "blackjack", live: true, players: "2–7", config: jumpIn },
-        { n: "Go Fish", k: "gofish", live: true, players: "2–7", config: jumpIn },
-        { n: "Drawing Games", k: "drawing", live: true, players: "2–8", config: [
-          { label: "Mode", type: "modes", options: [
-            { label: "Classic", desc: "Write a secret prompt, then draw another player's." },
-            { label: "Telephone", desc: "Write a prompt, draw it, then describe the next — watch it morph." },
-            { label: "Corpse Collage", desc: "Draw a body part; only see a small hint from the previous one." },
-            { label: "Add-On Art", desc: "Build on the previous drawing." },
-            { label: "Guessing Game", desc: "One player draws live; everyone else guesses for points." },
-          ]},
-          { label: "Fast Mode", type: "toggle", tt: "Fast Mode", td: "Quick-fire 25s rounds." },
-        ]},
-        { n: "2 Truths & 1 Lie", k: "twotruths", live: true, iMessageOnly: true, players: "3–6", config: jumpIn },
       ],
       builders: [],
     },
     {
-      title: "Word Games", tint: "words",
+      title: "Think It Through", tint: "words",
       games: [
+        { n: "Spelling Bee", k: "spellingbee", live: true, players: "2–8", config: [LANGS] },
+        { n: "Word Bomb", k: "bombparty", live: true, players: "2–8", config: [{ label: "Timer", type: "seg", options: ["Fast", "Normal", "Relaxed"] }, LANGS] },
+        { n: "Tic Tac Toe", k: "tictactoe", players: "2", pass: true, config: jumpIn },
+        { n: "Dots & Boxes", k: "dotsandboxes", players: "2", pass: true, config: jumpIn },
         { n: "Word Hunt", k: "wordhunt", players: "2–8", pass: true, config: wordConfig(["3 × 3", "4 × 4", "5 × 5", "6 × 6"]) },
         { n: "Word Hunt Plus", k: "wordhuntplus", players: "2–8", pass: true, config: wordConfig(["4 × 4", "5 × 5", "6 × 6"]) },
         { n: "Anagrams", k: "anagrams", players: "2–8", pass: true, config: [{ label: "Word Length", type: "seg", options: ["5", "6", "7"] }, LANGS, { label: "Board Source", type: "seg", options: ["Random", "Set Seed"] }] },
         { n: "Word Shift", k: "wordshift", players: "2–8", pass: true, config: wordConfig(["4 × 4", "5 × 5", "6 × 6"]) },
+        { n: "Word Tiles", k: "scrabble", players: "2", pass: true, config: [
+          { label: "Board Size", type: "seg", options: ["11 × 11", "13 × 13"] },
+          { label: "Rack", type: "seg", options: ["7 Tiles", "10 Tiles"] },
+          LANGS,
+        ]},
       ],
-      builders: [{ n: "Board Builder", k: "boardbuilder", sub: "WORDS", players: "2–8" }],
+      builders: [],
     },
     {
-      title: "Strategy", tint: "strategy",
+      title: "Classics", tint: "strategy",
       games: [
         { n: "Chess", k: "chess", players: "2", pass: true, config: [
           { label: "Variant", type: "modes", options: [
@@ -124,11 +121,7 @@
           { label: "Mandatory Capture", type: "toggle", tt: "Must capture", td: "Forces a capture when one is available.", on: true },
           { label: "Time Control", type: "seg", def: 2, options: ["Bullet", "Blitz", "Rapid", "No Clock"] },
         ]},
-        { n: "Word Tiles", k: "scrabble", players: "2", pass: true, config: [
-          { label: "Board Size", type: "seg", options: ["11 × 11", "13 × 13"] },
-          { label: "Rack", type: "seg", options: ["7 Tiles", "10 Tiles"] },
-          LANGS,
-        ]},
+        { n: "Backgammon", k: "backgammon", players: "2", pass: true, config: jumpIn },
         { n: "Four in a Row", k: "connect4", players: "2", pass: true, config: [
           { label: "Mode", type: "modes", options: [
             { label: "Classic", desc: "Drop discs, connect four in a row to win." },
@@ -136,19 +129,27 @@
             { label: "Cyclone Spin", desc: "Spin the whole grid and let gravity rearrange it." },
           ]},
         ]},
-        { n: "Backgammon", k: "backgammon", players: "2", pass: true, config: jumpIn },
-        { n: "Tic Tac Toe", k: "tictactoe", players: "2", pass: true, config: jumpIn },
-        { n: "Dots & Boxes", k: "dotsandboxes", players: "2", pass: true, config: jumpIn },
+        { n: "Go Fish", k: "gofish", live: true, players: "2–7", config: jumpIn },
       ],
       builders: [],
     },
     {
       title: "Other Games", tint: "other",
       games: [
-        { n: "Insider", k: "insider", live: true, iMessageOnly: true, players: "3–6", config: jumpIn },
+        { n: "Imposter", k: "insider", live: true, isNew: true, players: "3–6", config: jumpIn },
+        { n: "Drawing Games", k: "drawing", live: true, players: "2–8", config: [
+          { label: "Mode", type: "modes", options: [
+            { label: "Classic", desc: "Write a secret prompt, then draw another player's." },
+            { label: "Telephone", desc: "Write a prompt, draw it, then describe the next — watch it morph." },
+            { label: "Corpse Collage", desc: "Draw a body part; only see a small hint from the previous one." },
+            { label: "Add-On Art", desc: "Build on the previous drawing." },
+            { label: "Guessing Game", desc: "One player draws live; everyone else guesses for points." },
+          ]},
+          { label: "Fast Mode", type: "toggle", tt: "Fast Mode", td: "Quick-fire 25s rounds." },
+        ]},
+        { n: "2 Truths & 1 Lie", k: "twotruths", live: true, iMessageOnly: true, players: "3–6", config: jumpIn },
       ],
-      builders: [{ n: "Table Builder", k: "tablebuilder", sub: "POOL", players: "2" }],
-      buildersFirst: true,
+      builders: [{ n: "Board Builder", k: "boardbuilder", sub: "WORDS", players: "2–8" }, { n: "Table Builder", k: "tablebuilder", sub: "POOL", players: "2" }],
     },
   ];
 
@@ -277,7 +278,7 @@
       const grid = document.createElement("div");
       grid.className = "tile-grid";
       const builders = s.builders.map(b => ({ ...b, builder: true }));
-      const items = s.buildersFirst ? builders.concat(s.games) : s.games.concat(builders);
+      const items = s.games.concat(builders);
       items.forEach(g => {
         const tile = document.createElement("a");
         tile.href = g.builder ? "/shop/" : "/games/?game=" + g.k + "#game-" + g.k;

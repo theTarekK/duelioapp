@@ -1,5 +1,5 @@
 {
-  "source": "Duelio iOS catalog, October 20, 2026",
+  "source": "Duelio iOS catalog previews through version 1.7",
   "conversion": "avconvert Preset640x480; full-length H.264 with fast start; native poster images",
   "assets": [
     {
@@ -66,6 +66,15 @@
       "posterSha256": "a64226ba2af88e5ad3770d33ff7a47c9b4aa943522ce3fdb0f24867cb48f679f"
     },
     {
+      "file": "MessageTilePreview-ascension.mp4",
+      "source": "DuelioSharedResources/Resources/MessageTilePreviews/MessageTilePreview-ascension.mp4",
+      "sourceSha256": "bcdff7cd27ebe61572741404c5c1618cda8e8b9a03bb4274dd200cad4c3b491f",
+      "sha256": "aa0922998a20b5bcee9338fbf99bdc5a470e3c885539b11329b16a5ba5c988ac",
+      "bytes": 1280409,
+      "poster": "MessageTilePreview-ascension-poster.png",
+      "posterSha256": "b1165a8d07b02f771e5dfa44bd8db17ebaa08c2a64bcf2390befb455eab86a2c"
+    },
+    {
       "file": "MessageTilePreview-backgammon.mp4",
       "source": "DuelioSharedResources/Resources/MessageTilePreviews/MessageTilePreview-backgammon.mp4",
       "sourceSha256": "966345c67cf81326e6b27cc16e76d183f314d8f5d23df9e07b545768ea8ca8e7",
@@ -109,6 +118,15 @@
       "bytes": 971590,
       "poster": "MessageTilePreview-bowling-poster.png",
       "posterSha256": "7e46eca6553b5be207aa96da0585ac2ecf464547e63b40d3a4b87fdd5666bff5"
+    },
+    {
+      "file": "MessageTilePreview-brain-games.mp4",
+      "source": "DuelioSharedResources/Resources/MessageTilePreviews/MessageTilePreview-brain-games.mp4",
+      "sourceSha256": "479bb49e960ae630c215f2fdd1db4255931394f49985c212ff089eb45d99fcda",
+      "sha256": "804c13b390a7726cbe7ff381ecc9195e1c53d169fa483e35b8aecb9a618eedad",
+      "bytes": 1128520,
+      "poster": "MessageTilePreview-brain-games-poster.png",
+      "posterSha256": "523dac988811ff21131c77938e7bd1e7bcb24fd9b7c7f320716f31c31460d943"
     },
     {
       "file": "MessageTilePreview-checkers.mp4",

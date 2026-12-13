@@ -30,28 +30,19 @@ CNAME               — custom-domain marker for GitHub Pages (duelioapp.com)
 
 ## The catalog & its videos
 
-The homepage follows the current `DuelioMessageCatalog.categories` order:
-**Sports → Multiplayer → Word Games → Strategy → Other Games**. Each category
-keeps its own heading and breathing room. The full-width catalog uses two
-category columns on desktop, with five tile positions per column, and
-reflows into single sections on smaller screens. The tips strip is omitted.
-Its 30 game titles and two builder launchers use
-the native order, square keycaps, fixed game captions, category tints, preview
-zoom and Pro builder seals. Board Builder follows Word
-Shift; Table Builder leads Other Games. Hidden/unavailable titles are not rendered.
+The homepage follows the Duelio 1.7 catalog order: **Sports, Racing & Cards →
+Test Your Knowledge → Think It Through → Classics → Other Games**. The catalog
+shows 32 native titles and two builder launchers. Word Tiles remains indexed under
+Think It Through. Categories can collapse, and Other Games stays open.
 
-`SECTIONS` in `assets/site.js` owns the catalog data. Each game tile links to its
-entry in `/games/`; builder tiles link to the shop. Categories can collapse;
-Other Games stays open. SketchBot leads Multiplayer with a NEW tag; Archery
-also has a NEW tag in Sports, followed by Road Rush and Drift. Its game-index
-entry covers the three-round duel, wind, controls, and turn replays. Drawing Games and 2 Truths & 1 Lie finish
-Multiplayer; Insider follows Table Builder in Other Games. Only Insider and
-2 Truths & 1 Lie are iMessage-only (28 titles also appear in the standalone app).
-Pool and Darts cycle all five of their mode clips while
-their captions remain **Pool** and **Darts**.
+`SECTIONS` in `assets/site.js` owns the homepage catalog. Game tiles link to their
+entries in `/games/`, and builder tiles link to the shop. Ascension and IQ Test
+appear under Test Your Knowledge. Ascension has local Pass & Play and asynchronous
+iMessage modes. IQ Test has local, online and iMessage modes. 2 Truths & 1 Lie
+is exclusive to Messages. Pool and Darts cycle all five of their mode clips.
 
-`assets/videos/catalog-manifest.json` records all 40 current preview videos,
-their native source paths and SHA-256 hashes, and matching first-frame posters.
+`assets/videos/catalog-manifest.json` records the preview videos, native source
+paths, SHA-256 hashes, and matching posters.
 The videos are full-length H.264 conversions of the bundled HEVC clips, using
 `avconvert --preset Preset640x480 --source in.mp4 --output out.mp4 --replace`.
 The native `*-poster.png` files stay visible while clips load or are paused.
