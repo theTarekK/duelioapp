@@ -70,7 +70,7 @@ ID, serial number, or advertising identifier, and we do not store the DeviceChec
 ownership is also protected by a P-256 credential: its private key stays in the shared device Keychain and
 syncs through iCloud Keychain when enabled, while our server
 stores only the public verifier and last-used time.</li>
-<li><strong>Ascension uses an online answer bank even in Pass &amp; Play.</strong> Automatic AI checking sends
+<li><strong>Astrion uses an online answer bank even in Pass &amp; Play.</strong> Automatic AI checking sends
 unfamiliar answers to OpenAI when the bank cannot verify them. Accepted answers and estimated rarity are
 saved in a shared bank. Other local match state stays on the device; bounded lifecycle analytics
 are described in Section 5.</li>
@@ -122,7 +122,7 @@ messages you send and stay in your iMessage conversation, protected by Apple's s
 not receive or store those message-game turns. When a message game finishes, the fixed analytics
 system described in Section 5 can send bounded selection, setup, start, completion, abandonment,
 and message-send outcomes without sending that game or conversation content.</li>
-<li><strong>Pass &amp; Play keeps the match on one device.</strong> Ascension sends the question identifier and
+<li><strong>Pass &amp; Play keeps the match on one device.</strong> Astrion sends the question identifier and
 typed answer to the online answer bank. Automatic AI checking is described in Section 5.
 Other local match state stays on the device.</li>
 <li><strong>Standalone online turn relay uses a Duelio server.</strong> If you choose Find Game, Host Online, or
@@ -136,7 +136,7 @@ from the standalone app.</li>
 <p>Separately, Duelio Friends uses our server for the social information described in Section 5 so
 friends can see requests, presence, chats, challenges, and game cards across launches.</p>
 <p>Section 4 describes both kinds of server-backed online play. Choosing the standalone app does not
-by itself mean gameplay is local; Pass &amp; Play has Ascension’s online answer-checking exception. Separately, asking for a Pool
+by itself mean gameplay is local; Pass &amp; Play has Astrion’s online answer-checking exception. Separately, asking for a Pool
 Table Builder share code uploads that design as described in Section 5.</p>
 <p>Separately, Duelio uses a temporary DeviceCheck validation when it needs to issue or renew a signed
 online session and when it tries to grant the five starter hints described in Section 5. Those
@@ -265,8 +265,8 @@ random account key on your device/iCloud is retained because App Store transacti
 records are bound to it; the server retains that key only in purchase/gift records after social
 deletion, subject to the retention explanation in Section 8. Re-entering Social can use the same
 opaque key with a newly created public profile/code.</p>
-<h3 id="ascension-ai-checking">Ascension answer bank and automatic AI checking</h3>
-<p>Ascension sends the question identifier and typed answer to Duelio’s online answer bank, including
+<h3 id="astrion-ai-checking">Astrion answer bank and automatic AI checking</h3>
+<p>Astrion sends the question identifier and typed answer to Duelio’s online answer bank, including
 in Pass &amp; Play. Existing catalog matches are checked first.</p>
 <p>AI answer checking is automatic. An unfamiliar answer is sent with the question
 and existing game reference examples to <strong>OpenAI</strong>. OpenAI judges whether it fits and estimates
@@ -549,7 +549,7 @@ the Landmark game, syncs the device record and private session credential throug
 any purchase you make, validates temporary DeviceCheck tokens used for session authentication,
 and stores the DeviceCheck claimed bit used for the five starter hints. Purchases go through the
 App Store, so <strong>we never see your payment details</strong>.</li>
-<li><strong>OpenAI, for automatic Ascension AI checking</strong> — receives the question,
+<li><strong>OpenAI, for automatic Astrion AI checking</strong> — receives the question,
 unfamiliar typed answer, and existing game reference examples from our server as described in
 Section 5. The AI request excludes your player name, profile, account identifiers, and device
 identifiers. OpenAI applies its separate API data-handling and retention policies.</li>
@@ -576,7 +576,7 @@ incorporates the European Commission's <strong>Standard Contractual Clauses</str
 <li><strong>Live ready-room chat is not stored after the room expires.</strong> It is relayed with the live room.
 <strong>Duelio Friends direct and group chats are stored</strong> so participants can read them later. They
 remain until the sender deletes all Duelio social data or we remove them for safety or operations.</li>
-<li><strong>Other local Pass &amp; Play match state stays on the device.</strong> Ascension’s shared answer-bank
+<li><strong>Other local Pass &amp; Play match state stays on the device.</strong> Astrion’s shared answer-bank
 retention is described below. Apple
 controls retention of the messages in your conversation, and local Pass &amp; Play remains on the
 device.</li>
@@ -597,7 +597,7 @@ been untouched for more than three.</li>
 its 10-digit code until we manually delete it. You can request deletion by emailing us the code.</li>
 <li><strong>Player reports are deleted automatically after 90 days.</strong> They are retained only long enough
 for moderation review and follow-up.</li>
-<li><strong>Ascension’s shared answer bank retains accepted answers and AI judgment provenance until
+<li><strong>Astrion’s shared answer bank retains accepted answers and AI judgment provenance until
 corrected or removed.</strong> Entries are separate from player profiles and survive catalog updates.
 Contact us with the question and answer to request correction or removal. Rejected or uncertain
 judgments may be cached temporarily. OpenAI’s separate API safety and retention policies apply.</li>
@@ -657,7 +657,7 @@ retained under its separate 90-day safety rule. Device/iCloud game statistics an
 records are not deleted and are handled under Section 8. The public session-key verifier remains
 attached to the preserved opaque account key so another person cannot reclaim that identifier and
 reach purchases or gifts.</li>
-<li><strong>Request correction of an Ascension answer.</strong> AI checking runs automatically. Contact us with the question and answer to request correction or removal from the shared bank. Other local Pass &amp; Play match state stays on the device. Bounded lifecycle
+<li><strong>Request correction of an Astrion answer.</strong> AI checking runs automatically. Contact us with the question and answer to request correction or removal from the shared bank. Other local Pass &amp; Play match state stays on the device. Bounded lifecycle
 analytics are described in Section 5, and voluntary feedback is a separate Settings action.</li>
 <li><strong>Wait.</strong> Online match data is not kept indefinitely — see Section 8.</li>
 </ul>
@@ -678,7 +678,7 @@ player-hosted tournament authorship/details/configuration/schedule/visibility, m
 standings, match/result records and optional invitation image, player/hosted-tournament-report
 details, the pseudonymous first-party product-interaction, gameplay, and bounded operational-
 diagnostic events described in Section 5, and any feedback note you voluntarily submit (Section 5).</li>
-<li><strong>Categories of third parties we share it with:</strong> our hosting provider, Apple, OpenAI for automatic Ascension AI checking, and the other
+<li><strong>Categories of third parties we share it with:</strong> our hosting provider, Apple, OpenAI for automatic Astrion AI checking, and the other
 players in your match. A creator or website receives a normal browser connection only if you
 choose to tap a creator, event, or tournament link; a person or app you choose in the system
 share sheet receives only the invitation content you direct there. Duelio does not automatically

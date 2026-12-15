@@ -36,8 +36,8 @@ shows 32 native titles and two builder launchers. Word Tiles remains indexed und
 Think It Through. Categories can collapse, and Other Games stays open.
 
 `SECTIONS` in `assets/site.js` owns the homepage catalog. Game tiles link to their
-entries in `/games/`, and builder tiles link to the shop. Ascension and IQ Test
-appear under Test Your Knowledge. Ascension has local Pass & Play and asynchronous
+entries in `/games/`, and builder tiles link to the shop. Astrion and IQ Test
+appear under Test Your Knowledge. Astrion has local Pass & Play and asynchronous
 iMessage modes. IQ Test has local, online and iMessage modes. 2 Truths & 1 Lie
 is exclusive to Messages. Pool and Darts cycle all five of their mode clips.
 

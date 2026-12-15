@@ -66,12 +66,12 @@
       "posterSha256": "a64226ba2af88e5ad3770d33ff7a47c9b4aa943522ce3fdb0f24867cb48f679f"
     },
     {
-      "file": "MessageTilePreview-ascension.mp4",
-      "source": "DuelioSharedResources/Resources/MessageTilePreviews/MessageTilePreview-ascension.mp4",
+      "file": "MessageTilePreview-astrion.mp4",
+      "source": "DuelioSharedResources/Resources/MessageTilePreviews/MessageTilePreview-astrion.mp4",
       "sourceSha256": "bcdff7cd27ebe61572741404c5c1618cda8e8b9a03bb4274dd200cad4c3b491f",
       "sha256": "aa0922998a20b5bcee9338fbf99bdc5a470e3c885539b11329b16a5ba5c988ac",
       "bytes": 1280409,
-      "poster": "MessageTilePreview-ascension-poster.png",
+      "poster": "MessageTilePreview-astrion-poster.png",
       "posterSha256": "b1165a8d07b02f771e5dfa44bd8db17ebaa08c2a64bcf2390befb455eab86a2c"
     },
     {
