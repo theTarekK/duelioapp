@@ -72,7 +72,7 @@
       games: [
         { n: "SketchBot", k: "quickdraw", players: "2–8", config: { blurb: "Choose a 30, 60, or 90-second drawing race. Draw prompted objects at the studio desk while the built-in AI recognizes them on your device." } },
         { n: "IQ Test", k: "iqtest", players: "2–8", pass: true, isNew: true, tileVideo: "MessageTilePreview-brain-games", config: { blurb: "Take on memory, logic and perception challenges, then compare scores on the same set of puzzles." } },
-        { n: "Astrion", k: "astrion", players: "2–8", pass: true, isNew: true, config: { blurb: "Answer five trivia prompts. The rarer your valid answers, the higher your rocket flies." } },
+        { n: "Astrion", k: "astrion", players: "2–8", pass: true, isNew: true, config: { blurb: "Answer eight trivia prompts. The rarer your valid answers, the higher your rocket flies." } },
         { n: "Landmark", k: "maps", live: true, players: "2–8", config: [{ label: "Difficulty", type: "seg", options: ["Easy", "Normal", "Hard"] }] },
         { n: "Trivia Rush", k: "trivia", live: true, players: "2–8", config: [
           { label: "Players", type: "seg", options: ["2", "3", "4", "5", "6", "7", "8", "9"] },
